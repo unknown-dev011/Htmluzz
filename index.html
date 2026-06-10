@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Live Editor - Kod va Ko'rinish</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #2d3436;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .toolbar {
+            background: #1e272e;
+            color: white;
+            padding: 12px 20px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #636e72;
+        }
+        .editor-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        .left, .right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid #636e72;
+            background: #1e272e;
+        }
+        .right {
+            border-right: none;
+        }
+        .panel-header {
+            background: #2f3640;
+            color: #dfe6e9;
+            padding: 8px 15px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #636e72;
+        }
+        textarea {
+            width: 100%;
+            flex: 1;
+            background: #1e272e;
+            color: #f5f6fa;
+            border: none;
+            resize: none;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            outline: none;
+            tab-size: 2;
+        }
+        iframe {
+            width: 100%;
+            flex: 1;
+            border: none;
+            background: white;
+        }
+        @media (max-width: 768px) {
+            .editor-container {
+                flex-direction: column;
+            }
+            .left, .right {
+                flex: none;
+                height: 50vh;
+                border-right: none;
+                border-bottom: 2px solid #636e72;
+            }
+            .right {
+                border-bottom: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar">🖊️ HTML Live Editor — Kod va Ko'rinish yonma-yon</div>
+    <div class="editor-container">
+        <div class="left">
+            <div class="panel-header">📝 HTML Kod</div>
+            <textarea id="codeInput" placeholder="HTML kodni shu yerga yozing..."><!-- Namunaviy kod -->
+<!DOCTYPE html>
+<html>
+<head><title>Mening sahifam</title></head>
+<body style="font-family:sans-serif; padding:30px; background:#f5f6fa;">
+  <h1 style="color:#2d3436;">Salom, dunyo!</h1>
+  <p>Bu sizning <b>HTML</b> kodingizning ko'rinishi.</p>
+  <button onclick="alert('Bosildi!')">Tugmani bosib ko'ring</button>
+</body>
+</html></textarea>
+        </div>
+        <div class="right">
+            <div class="panel-header">👁️ Ko'rinish (Natija)</div>
+            <iframe id="previewFrame" srcdoc="<html><body style='font-family:sans-serif; padding:30px; background:#f5f6fa;'><h1 style='color:#2d3436;'>Salom, dunyo!</h1><p>Bu sizning <b>HTML</b> kodingizning ko'rinishi.</p><button onclick='alert(&quot;Bosildi!&quot;)'>Tugmani bosib ko'ring</button></body></html>"></iframe>
+        </div>
+    </div>
+
+    <script>
+        const codeInput = document.getElementById('codeInput');
+        const previewFrame = document.getElementById('previewFrame');
+        codeInput.addEventListener('input', updatePreview);
+        function updatePreview() {
+            previewFrame.srcdoc = codeInput.value;
+        }
+        updatePreview();
+    </script>
+</body>
+</html>
